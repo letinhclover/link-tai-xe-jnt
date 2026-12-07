@@ -9,7 +9,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>Full Link - Công việc báo cáo</title>
 
-<!-- NHÚNG FILE DỮ LIỆU 1.118 TUYẾN QUY HOẠCH KM -->
+<!-- NHÚNG FILE DỮ LIỆU TUYẾN QUY HOẠCH KM -->
 <script src="routes.js"></script>
 
 <!-- TỐI ƯU TỐC ĐỘ MẠNG & FONT (PAGESPEED HACK ĐỒNG NHẤT) -->
@@ -243,7 +243,7 @@ body.dark a.link-card.highlight-link {
 .calc-input:focus, input:focus, select:focus { outline: none; border-color: var(--blue-text); }
 body.dark .calc-input, body.dark input, body.dark select { border-color: #444; background: #25262a; color: var(--text-dark); }
 
-/* PHẢN HỒI CHẠM NÚT BẤM (HỖ TRỢ CLASS .touch-active CHỐNG LỖI ZALO/PWA) */
+/* PHẢN HỒI CHẠM NÚT BẤM (50MS DỨT KHOÁT - AN TOÀN 100%) */
 button.calc-submit, button.save-btn, .backup-btn, .install-btn, .share-btn-native, .btn-unlock-pin, .btn-zalo-hint, #btnFanToggle, .btn-fan-action, .btn-edit-toggle, .btn-sync-action {
   transition: transform 0.05s ease, opacity 0.05s ease;
 }
@@ -302,7 +302,6 @@ body.dark .result-item-total { color: #ff4d4d; }
 .log-input-container { background: rgba(0,0,0,0.02); padding: 10px; border-radius: 10px; border: 1px solid #eee; margin-bottom: 10px;}
 body.dark .log-input-container { background: rgba(255,255,255,0.02); border-color: #333; }
 .log-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.log-row-3 { display: grid; grid-template-columns: 38% 30% 30%; gap: 6px; }
 
 .fuel-log-header, .tem-log-header {
   display: grid; padding: 10px 2px; color: #fff; font-weight: 700; font-size: 0.74em; text-align: center; border-radius: 8px 8px 0 0;
@@ -612,8 +611,9 @@ body.dark .btn-deny { background: #d35400; color: #fff; }
         <div id="savedOdoText" style="font-size:13px; color:var(--status-green); margin-top:8px; font-weight:600; text-align:center;"></div>
     </div>
 
+    <!-- ĐỔI TIÊU ĐỀ THÀNH: 📒 NHẬT KÝ ĐỔ DẦU -->
     <div class="card-box">
-        <h2 class="section-title">📒 Nhật ký Ghi sổ</h2>
+        <h2 class="section-title">📒 NHẬT KÝ ĐỔ DẦU</h2>
         <div class="log-input-container">
              <label for="logDate" style="display:none;">Ngày đổ dầu</label>
              <input type="date" id="logDate" class="calc-input" style="margin-bottom:10px; margin-top:0;">
@@ -660,29 +660,34 @@ body.dark .btn-deny { background: #d35400; color: #fff; }
   <!-- ================= TAB 4: LƯƠNG (TÍCH HỢP BỘ TRA CỨU KM TRÊN ĐỈNH) ================= -->
   <section id="tab-luong" class="tab-pane">
 
-    <!-- CARD 1: TRA CỨU KM QUY HOẠCH (VỊ TRÍ TRÊN CÙNG - THAY KHUNG CÀI ĐẶT CŨ) -->
+    <!-- CARD 1: TRA CỨU KM QUY HOẠCH (VỊ TRÍ TRÊN CÙNG - KHUNG KẾT QUẢ TRỐNG KHI CHƯA GÕ) -->
     <div class="card-box">
         <h2 class="section-title">🛣️ TRA CỨU KM QUY HOẠCH</h2>
-        <div class="input-group-calc" style="margin-bottom: 8px;">
+        <div class="input-group-calc" style="margin-bottom: 6px;">
             <input type="text" id="routeSearchInput" class="calc-input" 
                    placeholder="🔍 Gõ mã trạm (VD: Z69, C05, H88)..." 
                    oninput="filterRoutes(this.value)" autocomplete="off" aria-label="Tìm kiếm trạm quy hoạch">
         </div>
         <div id="routeSearchResult" style="max-height: 220px; overflow-y: auto; padding-right: 2px;">
-            <div style="text-align:center; padding: 15px; opacity: 0.7; font-size: 13px; font-style: italic;">
-                💡 Gõ mã bưu cục (VD: Z69, C05, H88...) để xem số Km quy hoạch
-            </div>
+            <!-- Khi chưa gõ: Hoàn toàn trống, không hiện dòng chữ gợi ý -->
         </div>
     </div>
 
-    <!-- CARD 2: NHẬT KÝ TEM XE (FORM 3 Ô TRÊN 1 HÀNG) -->
+    <!-- CARD 2: NHẬT KÝ TEM XE (FORM 2 DÒNG ĐỀU ĐẶN NHƯ TAB DẦU) -->
     <div class="card-box">
         <h2 class="section-title">📦 NHẬT KÝ TEM XE</h2>
         <div class="log-input-container">
-             <div class="log-row-3">
-                 <input type="date" id="temLogDate" class="calc-input" style="padding:10px 4px; text-align:center; margin:0;" aria-label="Ngày">
-                 <input type="number" id="temLogCount" class="calc-input" placeholder="Số tem" inputmode="numeric" onfocus="this.select()" style="padding:10px 4px; text-align:center; margin:0;" aria-label="Số tem">
-                 <input type="text" id="temLogKm" class="calc-input" placeholder="Km ngày" inputmode="decimal" onfocus="this.select()" style="padding:10px 4px; text-align:center; margin:0;" aria-label="Km ngày">
+             <!-- DÒNG 1: CHỌN NGÀY THÁNG TOÀN CHIỀU NGANG -->
+             <label for="temLogDate" style="display:none;">Ngày chạy tem</label>
+             <input type="date" id="temLogDate" class="calc-input" style="margin-bottom:10px; margin-top:0;" aria-label="Ngày">
+             
+             <!-- DÒNG 2: CHIA ĐÔI 50/50 GỒM [ SỐ TEM ] VÀ [ KM NGÀY ] -->
+             <div class="log-row-2" style="margin-top:0;">
+                 <label for="temLogCount" style="display:none;">Số tem</label>
+                 <input type="number" id="temLogCount" class="calc-input" placeholder="Số tem" inputmode="numeric" onfocus="this.select()" style="margin-top:0;" aria-label="Số tem">
+                 
+                 <label for="temLogKm" style="display:none;">Km ngày</label>
+                 <input type="text" id="temLogKm" class="calc-input" placeholder="Km ngày" inputmode="decimal" onfocus="this.select()" style="margin-top:0;" aria-label="Km ngày">
              </div>
         </div>
         <button class="calc-submit" id="btnAddTem" onclick="addTemLog()" style="margin-top:5px;">➕ Thêm Nhật Ký Tem</button>
@@ -691,7 +696,6 @@ body.dark .btn-deny { background: #d35400; color: #fff; }
         <div id="temLogList" style="margin-top: 15px;"></div>
 
         <div class="log-summary">
-            <!-- BÓC TÁCH RÕ RÀNG 3 DÒNG THEO ĐÚNG THỰC TẾ BAREM -->
             <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
                 <span class="text-blue" style="font-weight:700">Tổng số tem:</span> 
                 <span id="sumTemDisplay" style="font-weight:800">0 tem</span>
@@ -1074,7 +1078,7 @@ function toggleThemeHandler() {
     if (btn) btn.textContent = isDark ? '☀️' : '🌙';
 }
 
-// --- 3. BẮT SỰ KIỆN CHẠM TOÀN DIỆN CHO ZALO & PWA (PASSIVE TRUE CHỐNG NUỐT CLICK) ---
+// --- 3. BẮT SỰ KIỆN CHẠM TOÀN DIỆN CHO ZALO & PWA ---
 function initTouchFeedback() {
     const clickableSelectors = 'a.link-card, button, .nav-item, .log-action-btn, .btn-fan-action';
     
@@ -1093,24 +1097,21 @@ function initTouchFeedback() {
     document.addEventListener('touchcancel', removeTouch, { passive: true });
 }
 
-// --- 4. THUẬT TOÁN TÌM KIẾM KM QUY HOẠCH THÔNG MINH TỪ routes.js ---
+// --- 4. THUẬT TOÁN TÌM KIẾM KM QUY HOẠCH (HIỆN LỘ TRÌNH 1 DÒNG, TRỐNG KHI CHƯA GÕ) ---
 function filterRoutes(val) {
     const container = document.getElementById('routeSearchResult');
     if (!container) return;
     
     let q = (val || '').trim().toUpperCase().replace(/^028/, '').replace(/\s+/g, ' ');
     if (!q) {
-        container.innerHTML = `
-            <div style="text-align:center; padding: 15px; opacity: 0.7; font-size: 13px; font-style: italic;">
-                💡 Gõ mã bưu cục (VD: Z69, C05, H88...) để xem số Km quy hoạch
-            </div>`;
+        container.innerHTML = ''; // TRỐNG HOÀN TOÀN KHI CHƯA GÕ GÌ
         return;
     }
     
     if (!window.ROUTES_DATA || !Array.isArray(window.ROUTES_DATA)) {
         container.innerHTML = `
             <div style="text-align:center; padding: 12px; color: var(--status-red); font-size: 13px; font-weight: 700;">
-                ⚠️ Chưa tải được file routes.js! Hãy đảm bảo bạn đã tạo file routes.js cùng thư mục trên GitHub.
+                ⚠️ Chưa tải được dữ liệu routes.js! Hãy đảm bảo file routes.js đã được tải lên GitHub.
             </div>`;
         return;
     }
@@ -1118,17 +1119,14 @@ function filterRoutes(val) {
     const words = q.split(' ').map(w => w.replace(/^028/, '')).filter(Boolean);
     
     const results = window.ROUTES_DATA.filter(r => {
-        const from = (r.from || '').toUpperCase().replace(/^028/, '');
-        const to = (r.to || '').toUpperCase().replace(/^028/, '');
-        const combined = `${from} ${to} ${from}${to} ${to}${from}`;
-        
-        return words.every(w => combined.includes(w));
+        const fullSearchText = (r.path || `${r.from} ${r.to}`).toUpperCase();
+        return words.every(w => fullSearchText.includes(w));
     });
 
     if (results.length === 0) {
         container.innerHTML = `
             <div style="text-align:center; padding: 15px; opacity: 0.8; font-size: 13px;">
-                ❌ Không tìm thấy tuyến phù hợp cho mã "<b>${val}</b>"
+                ❌ Không tìm thấy tuyến phù hợp cho "<b>${val}</b>"
             </div>`;
         return;
     }
@@ -1136,17 +1134,14 @@ function filterRoutes(val) {
     const displayResults = results.slice(0, 30);
     let html = '';
     displayResults.forEach(r => {
-        const isPhat = (r.type === 'Phát hàng');
-        const icon = isPhat ? '🚚' : '📦';
-        const typeColor = isPhat ? 'color: var(--blue-text);' : 'color: var(--accent);';
+        const isPhat = (r.type === 'Phát hàng' || r.type === 'P');
+        const icon = isPhat ? '🚚💨' : '🚛📦';
+        const displayPath = r.path || `${r.from} ➔ ${r.to}`;
         
         html += `
             <div class="route-result-item">
-                <div>
-                    <div style="font-weight: 800; font-size: 13.5px;">
-                        ${icon} ${r.from} ➔ ${r.to}
-                        <span style="font-size: 11px; font-weight: 700; ${typeColor} margin-left: 4px;">[${r.type}]</span>
-                    </div>
+                <div style="font-weight: 700; font-size: 13.5px; line-height: 1.4; flex: 1; padding-right: 8px;">
+                    ${icon} ${displayPath}
                 </div>
                 <div style="font-weight: 800; font-size: 14.5px; color: var(--primary); white-space: nowrap;">
                     👉 ${r.km} Km
@@ -1155,7 +1150,7 @@ function filterRoutes(val) {
     });
 
     if (results.length > 30) {
-        html += `<div style="text-align:center; font-size:11.5px; opacity:0.7; padding:4px;">... còn ${results.length - 30} tuyến nữa, hãy gõ thêm chữ để lọc chính xác</div>`;
+        html += `<div style="text-align:center; font-size:11.5px; opacity:0.7; padding:4px;">... còn ${results.length - 30} tuyến nữa, gõ thêm chữ để lọc</div>`;
     }
 
     container.innerHTML = html;
@@ -2281,4 +2276,3 @@ function loadGA() {
 </script>
 </body>
 </html>
-```
